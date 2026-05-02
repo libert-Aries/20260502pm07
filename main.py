@@ -229,7 +229,6 @@ class Game:
     
     def save_game(self):
         SaveManager.save_game(self.player_pet, self.inventory, self.gold)
-        input("\n按Enter键继续...")
     
     def game_loop(self):
         while self.running:

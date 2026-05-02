@@ -121,9 +121,9 @@ class Battle:
             
             effectiveness_str = ""
             if effectiveness > 1:
-                effectiveness_str = " 效果拔群！"
+                effectiveness_str = "\n【★★★ 效果拔群！★★★】 伤害 x2！"
             elif effectiveness < 1:
-                effectiveness_str = " 效果不佳..."
+                effectiveness_str = "\n【☆☆☆ 效果不佳... ☆☆☆】 伤害 x0.5！"
             
             result.append(f"{attacker.name}使用了{skill.name}！")
             result.append(f"对{defender.name}造成了{actual_damage}点伤害！{effectiveness_str}")
@@ -164,6 +164,8 @@ class Battle:
             self.is_over = True
             self.winner = "wild"
             print(f"\n{self.player_pet.name}倒下了...")
+            self.player_pet.buffs.clear()
+            self.wild_pet.buffs.clear()
             return True
         
         if not self.wild_pet.is_alive():
@@ -177,6 +179,8 @@ class Battle:
                 print(f"\n{self.player_pet.name}升级了！")
                 print(f"当前等级: Lv.{self.player_pet.level}")
             
+            self.player_pet.buffs.clear()
+            self.wild_pet.buffs.clear()
             return True
         
         return False
